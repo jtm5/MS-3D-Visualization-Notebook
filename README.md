@@ -83,6 +83,7 @@ The interactive page was designed around a 210 km baseline. When you click **Upd
 - **Sliders:** reflection point along the path, offset from the path, altitude, heading, descent angle and speed.
 - **Set descent for 0 Hz:** solves for the descent angle that gives exactly 0 Hz at the current heading. If it reports no solution, the trail would have to climb, so try another heading.
 - **Lower plot:** Doppler along the trail, with the limit band shaded.
+- **φ readout:** under the Doppler value, φ is half the angle at the reflection point between the directions to TX and to RX. It is the angle in the sec²φ term of the trail duration and diffusion equations, and it updates as you move the sliders.
 
 Doppler model: f<sub>D</sub> = −(v/λ) · v̂ · (û<sub>T</sub> + û<sub>R</sub>), where û<sub>T</sub> and û<sub>R</sub> point from the transmitter and receiver to the reflection point. A positive shift means the path is shortening.
 

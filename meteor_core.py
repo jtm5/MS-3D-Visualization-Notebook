@@ -295,7 +295,10 @@ function update(){
     colorscale:[U,U,col(c),U,U]},[1,5,6,7,8]);
   $('fd').textContent=(f>=0?'+':'')+f.toFixed(0)+' Hz';$('fd').className=ok?'ok':'bad';
   const b=bis(P),fr=frame(P);   // bisector and local frame, for the info text
-  $('fdinfo').firstChild.innerHTML=`at reflection point; max possible ±${(vk*1000/K.LAM*nrm(b)).toFixed(0)} Hz at ${vk} km/s.<br>Path length TX→P→RX = ${E.S.toFixed(1)} km; ranges ${nrm(sub(P,R)).toFixed(0)} km (RX), ${nrm(sub(P,T)).toFixed(0)} km (TX).<br>Bisector elevation ${(Math.asin(dot(b,fr.up)/nrm(b))/D2R).toFixed(0)}°.`;
+  // phi = half the angle at P between the directions to TX and to RX (that angle comes from the dot product of the two
+  // unit vectors); phi is the angle in the sec^2(phi) term of the trail duration / diffusion equations
+  const phi=Math.acos(Math.max(-1,Math.min(1,dot(un(sub(T,P)),un(sub(R,P))))))/D2R/2;
+  $('fdinfo').firstChild.innerHTML=`at reflection point; max possible ±${(vk*1000/K.LAM*nrm(b)).toFixed(0)} Hz at ${vk} km/s.<br>Path length TX→P→RX = ${E.S.toFixed(1)} km; ranges ${nrm(sub(P,R)).toFixed(0)} km (RX), ${nrm(sub(P,T)).toFixed(0)} km (TX).<br>φ (half the TX–P–RX angle) = ${phi.toFixed(1)}°.<br>Bisector elevation ${(Math.asin(dot(b,fr.up)/nrm(b))/D2R).toFixed(0)}°.`;
   // Doppler sampled every km along the trail (s = signed distance from P), skipping points below ground
   const xs=[],ys=[];for(let s=-L;s<=L;s+=1){const Q=add(P,sc(v,s));if(nrm(sub(Q,K.C))<K.RE){continue}xs.push(s);ys.push(fD(Q,v,vk))}
   Plotly.react('g2',[{x:xs,y:ys,mode:'lines',line:{color:'#d62728',width:2}}],lay2);

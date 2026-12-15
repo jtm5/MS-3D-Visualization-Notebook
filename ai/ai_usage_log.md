@@ -67,3 +67,15 @@ command produces this format and appends it in the right order.
 - **Nature of Contribution**: Analysis, Edit (docs)
 - **Human Review Status**: Pending review
 - **Git Hash**: 8cc03fb on branch `complete-template-setup` (PR to be opened by Tom via GitHub web)
+
+## [2026-12-15 17:16 EST]
+- **Tool**: Claude (Anthropic), claude-sonnet-5-5
+- **Session Purpose**: Add a readout of phi, half the angle at the reflection point between the
+  directions to TX and to RX (the angle in the sec^2(phi) term of the trail duration equations),
+  to the 3D page. Tom confirmed which angle the reference uses. Also commits the session note on
+  the IPv6 map-tile problem diagnosed earlier (no code change for that).
+- **Sections/Files Affected**: `meteor_core.py` (readout in the page template's update function),
+  `README.md` (new bullet in the 3D page section), `notes/2026-11-26_ipv6-map-tiles.md` (new)
+- **Nature of Contribution**: Code generation, Edit (docs)
+- **Human Review Status**: Pending review
+- **Git Hash**: <filled in after committing>
